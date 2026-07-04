@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cyber Dodge | Firewall Breach</title>
+    <!-- Google Fonts for futuristic cyberpunk typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient cyberpunk background grid lines and scanner -->
+    <div class="bg-scanner"></div>
+    <div class="bg-grid"></div>
+
+    <div class="game-container">
+        <!-- HEADER HUD -->
+        <header class="hud-header">
+            <div class="hud-brand">
+                <span class="glitch-text" data-text="CYBER_DODGE">CYBER_DODGE</span>
+                <span class="hud-version">v2.026</span>
+            </div>
+            <div class="hud-stats">
+                <div class="stat-box">
+                    <span class="stat-label">SCORE</span>
+                    <span id="score-val" class="stat-value text-blue">00000</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">HI-SCORE</span>
+                    <span id="highscore-val" class="stat-value text-pink">00000</span>
+                </div>
+                <div class="stat-box hidden-xs">
+                    <span class="stat-label">CPU SPEED</span>
+                    <span id="speed-val" class="stat-value text-yellow">1.0x</span>
+                </div>
+            </div>
+            <div class="hud-controls">
+                <button id="btn-audio" class="hud-icon-btn" title="Toggle Sound Synth">
+                    <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <svg id="icon-sound-off" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+                <button id="btn-pause" class="hud-icon-btn hidden" title="Pause Security Protocol">
+                    <svg id="icon-pause" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN SCREEN PORTAL -->
+        <main class="game-viewport">
+            <!-- CANVAS GAME BOARD -->
+            <canvas id="game-canvas"></canvas>
+
+            <!-- START MENU OVERLAY -->
+            <div id="start-screen" class="overlay active">
+                <div class="overlay-content">
+                    <div class="terminal-logs">
+                        <p class="term-line">> INITIALIZING NEURAL INTERFACE...</p>
+                        <p class="term-line">> DEPLOYING BLUE_CORE PROTOCOL [SUCCESS]</p>
+                        <p class="term-line text-pink">> WARN: FIREWALL BREACH DETECTED - CORRUPTING VIRUSES DETECTED!</p>
+                        <p class="term-line">> ACTION REQUIRED: NAVIGATE CORE TO DODGE INTERCEPTIONS.</p>
+                    </div>
+                    <h1 class="game-title">CYBER<span class="text-pink">DODGE</span></h1>
+                    <p class="game-subtitle">Dodge the virus nodes. Keep the system secure.</p>
+                    
+                    <div class="instructions-panel">
+                        <div class="control-item">
+                            <span class="control-key">A</span> <span class="control-key">W</span> <span class="control-key">S</span> <span class="control-key">D</span>
+                            <span class="control-text">or ARROWS to navigate</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-badge badge-blue">BLUE CORE</span>
+                            <span class="control-text">Your Core</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="control-badge badge-red">RED NODE</span>
+                            <span class="control-text">Avoid Corruption</span>
+                        </div>
+                    </div>
+
+                    <button id="btn-start" class="cyber-btn">
+                        <span class="cyber-btn-border"></span>
+                        <span class="cyber-btn-glitch"></span>
+                        <span class="cyber-btn-text">INITIALIZE SYSTEM BREACH</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAUSE SCREEN OVERLAY -->
+            <div id="pause-screen" class="overlay">
+                <div class="overlay-content">
+                    <div class="cyber-card">
+                        <h2 class="neon-title text-blue">SYSTEM PAUSED</h2>
+                        <p class="cyber-card-desc">Firewall core is temporarily locked in stasis.</p>
+                        
+                        <div class="system-status">
+                            <div class="status-row">
+                                <span>Core Integrity:</span>
+                                <span class="text-blue">100% ONLINE</span>
+                            </div>
+                            <div class="status-row">
+                                <span>Threat Density:</span>
+                                <span id="pause-threat-level" class="text-yellow">MODERATE</span>
+                            </div>
+                        </div>
+
+                        <button id="btn-resume" class="cyber-btn btn-small">
+                            <span class="cyber-btn-text">RESUME CORE CONNECTION</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAME OVER OVERLAY -->
+            <div id="gameover-screen" class="overlay">
+                <div class="overlay-content">
+                    <div class="glitch-container">
+                        <h1 class="gameover-title text-pink">CORE CORRUPTED</h1>
+                        <p class="gameover-subtitle">SYSTEM SHUTDOWN INITIATED</p>
+                    </div>
+
+                    <div class="score-card">
+                        <div class="score-row">
+                            <span class="score-label">FINAL SCORE</span>
+                            <span id="final-score" class="score-num text-blue">0</span>
+                        </div>
+                        <div class="score-row">
+                            <span class="score-label">MAX UPTIME RECORD</span>
+                            <span id="final-highscore" class="score-num text-pink">0</span>
+                        </div>
+                        <div id="new-high-badge" class="high-badge hidden-pulse">NEW HIGH SCORE!</div>
+                    </div>
+
+                    <button id="btn-restart" class="cyber-btn btn-neon-pink">
+                        <span class="cyber-btn-border pink-border"></span>
+                        <span class="cyber-btn-text">REBOOT FIREWALL</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- VIRTUAL JOYSTICK / MOBILE TOUCH CONTROLS -->
+        <div id="mobile-controls" class="mobile-hud">
+            <div class="mobile-hint">TOUCH & DRAG ANYWHERE ON SCREEN OR USE BUTTONS</div>
+            <div class="dpad">
+                <button id="ctrl-up" class="ctrl-btn up"><span class="arrow-up"></span></button>
+                <div class="dpad-middle">
+                    <button id="ctrl-left" class="ctrl-btn left"><span class="arrow-left"></span></button>
+                    <div class="dpad-center"></div>
+                    <button id="ctrl-right" class="ctrl-btn right"><span class="arrow-right"></span></button>
+                </div>
+                <button id="ctrl-down" class="ctrl-btn down"><span class="arrow-down"></span></button>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="cyber-footer">
+            <div class="footer-links">
+                <span>ENCRYPTION: AES-256</span>
+                <span>SECURE CORE NETWORK</span>
+            </div>
+            <div class="footer-credit">
+                Architect: Devicyt © 2026
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js?v=2"></script>
+</body>
+</html>
